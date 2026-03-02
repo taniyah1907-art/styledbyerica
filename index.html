@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Styled By Erica | Luxury Hair Artistry</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--gold:#d4af37;
+--rose:#ff4fa3;
+--ink:#1a0f16;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth;}
+
+
+/* DRAMATIC LUXURY BACKGROUND */
+body{
+margin:0;
+font-family:'Montserrat',sans-serif;
+color:#1a0f16;
+
+/* layered luxury background */
+background:
+linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.82)),
+url("https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1600&q=80"),
+url("https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1600&q=80"),
+url("https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1600&q=80");
+
+background-size:
+cover,
+900px,
+700px,
+800px;
+
+background-position:
+center,
+left center,
+right bottom,
+center top;
+
+background-repeat:no-repeat;
+
+overflow-x:hidden;
+}
+
+/* soft marble texture */
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:url("https://www.transparenttextures.com/patterns/marble.png");
+opacity:.18;
+z-index:-2;
+}
+
+/* pink luxury glow */
+body::after{
+content:"";
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:900px;
+height:900px;
+background:
+radial-gradient(circle at 30% 30%, rgba(255,215,0,0.08), transparent 60%),
+radial-gradient(circle at 70% 60%, rgba(255,215,0,0.05), transparent 65%),
+radial-gradient(circle,#ff4fa330,transparent 70%);
+filter:blur(120px);
+z-index:-1;
+}
+
+/* subtle gold accent (reduced for balance with pink/white) */
+
+/* EXTRA PINK GLOW */
+header::before{
+content:"";
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:750px;
+height:750px;
+background:radial-gradient(circle,#ff4fa355,transparent 70%);
+filter:blur(120px);
+z-index:-1;
+}
+
+/* ANIMATED GLITTER */
+.sparkle{
+position:fixed;
+width:8px;
+height:8px;
+background:radial-gradient(circle,#ffd9f2,#ffffff00);
+border-radius:50%;
+opacity:.8;
+animation:float 12s infinite alternate ease-in-out;
+filter:blur(.3px);
+z-index:-1;
+}
+
+@keyframes float{
+from{transform:translateY(0)}
+to{transform:translateY(-90px)}
+}
+
+.logo{
+font-family:'Playfair Display',serif;
+font-size:3.8rem;
+letter-spacing:3px;
+color:var(--rose);
+text-shadow:0 0 35px rgba(255,79,163,.35);
+}
+
+.logo span{
+color:var(--gold);
+font-size:1.4rem;
+letter-spacing:8px;
+display:block;
+margin-top:6px;
+}
+
+.container{width:min(1100px,92%);margin:auto}
+
+header{
+padding:160px 0 110px;
+text-align:center;
+position:relative;
+}
+
+.tagline{
+letter-spacing:3px;
+font-weight:400;
+margin:15px 0 5px;
+}
+
+.loc{
+opacity:.7;
+margin-bottom:40px;
+}
+
+/* glossy pink glass button */
+.btn{
+backdrop-filter:blur(10px);
+background:linear-gradient(135deg,#ff4fa3cc,#ffd1ea);
+border:1px solid rgba(255,255,255,.5);
+box-shadow:0 10px 35px rgba(255,79,163,.35);
+
+display:inline-block;
+padding:20px 65px;
+border-radius:999px;
+text-decoration:none;
+font-weight:700;
+letter-spacing:2px;
+color:white;
+background:linear-gradient(120deg,var(--gold),#fbe8a6,var(--gold));
+box-shadow:0 30px 70px rgba(212,175,55,.45);
+transition:.25s;
+font-size:1.1rem;
+}
+
+.btn:hover{transform:translateY(-6px)}
+
+section{padding:110px 0}
+
+.section-title{
+text-align:center;
+font-size:2.9rem;
+font-family:'Playfair Display',serif;
+margin-bottom:65px;
+}
+
+.section-title:after{
+content:"";
+display:block;
+width:100px;
+height:3px;
+background:var(--gold);
+margin:18px auto 0;
+}
+
+/* floating hair tool background for services */
+.services-section{
+position:relative;
+}
+.services-section::before{
+content:"";
+position:absolute;
+inset:0;
+background:url("https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1200&q=60") center/cover no-repeat;
+opacity:.08;
+filter:blur(2px);
+z-index:0;
+}
+.services-section .card{position:relative;z-index:1}
+
+.card{
+background:white;
+padding:60px;
+border-radius:35px;
+border:1px solid rgba(212,175,55,.35);
+box-shadow:0 40px 100px rgba(0,0,0,.08);
+}
+
+.policy{
+text-align:center;
+line-height:2.2;
+font-weight:500;
+}
+
+.service-group{margin-bottom:50px}
+
+.service-title{
+text-align:center;
+letter-spacing:4px;
+font-weight:600;
+margin-bottom:30px;
+color:var(--rose);
+font-size:1.2rem;
+}
+
+/* SERVICE CARDS */
+.service-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 22px;
+margin:12px 0;
+border-radius:16px;
+text-decoration:none;
+color:inherit;
+background:linear-gradient(135deg,#ffffff,#fff6fb);
+border:1px solid rgba(212,175,55,.25);
+box-shadow:0 12px 30px rgba(0,0,0,.06);
+transition:all .25s ease;
+position:relative;
+}
+
+.service-row:hover{
+transform:translateY(-4px) scale(1.01);
+box-shadow:0 20px 45px rgba(255,79,163,.25);
+border:1px solid rgba(255,79,163,.35);
+}
+
+.service-row span:first-child{
+font-weight:500;
+}
+
+/* ICON */
+.service-icon{
+margin-right:10px;
+}
+
+/* MOST POPULAR TAG */
+.popular{
+position:absolute;
+right:-8px;
+top:-10px;
+background:linear-gradient(120deg,#ff4fa3,#ffd1ea);
+color:white;
+font-size:.65rem;
+letter-spacing:1px;
+padding:4px 8px;
+border-radius:20px;
+font-weight:600;
+box-shadow:0 6px 14px rgba(0,0,0,.15);
+}
+
+footer{
+padding:70px 0;
+text-align:center;
+background:white;
+border-top:1px solid rgba(212,175,55,.25);
+letter-spacing:2px;
+}
+
+/* floating sparkles across page */
+.sparkle-global{
+position:fixed;
+width:6px;
+height:6px;
+background:radial-gradient(circle,#ffffff,#ffb6d9);
+border-radius:50%;
+animation:sparkMove 12s linear infinite;
+opacity:.7;
+z-index:0;
+}
+
+@keyframes sparkMove{
+0%{transform:translateY(100vh) translateX(0)}
+100%{transform:translateY(-10vh) translateX(40px)}
+}
+
+/* scroll animation */
+.fade-in{
+opacity:0;
+transform:translateY(25px);
+animation:fadeUp 1s forwards;
+}
+
+@keyframes fadeUp{
+to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:768px){
+.logo{font-size:2.6rem}
+.card{padding:30px}
+.service-row{flex-direction:column;gap:4px}
+}
+
+/* glitter cursor */
+body{
+cursor:url('https://cur.cursors-4u.net/sparkle/spark-1.cur'),auto;
+}
+
+/* intro animation overlay */
+#introOverlay{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#ff4fa3,#ffd1ea);
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:'Playfair Display',serif;
+font-size:3rem;
+color:white;
+letter-spacing:4px;
+z-index:9999;
+animation:introFade 2.8s forwards;
+}
+
+@keyframes introFade{
+0%{opacity:1}
+80%{opacity:1}
+100%{opacity:0;visibility:hidden}
+}
+
+/* Meet Erica section */
+.meet-erica{
+text-align:center;
+padding:110px 0;
+}
+
+.meet-erica p{
+max-width:650px;
+margin:20px auto;
+line-height:1.8;
+opacity:.8;
+}
+
+.meet-erica img{
+width:180px;
+border-radius:50%;
+margin-top:15px;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+
+/* glass navigation bar */
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+backdrop-filter:blur(14px);
+background:rgba(255,255,255,0.55);
+border-bottom:1px solid rgba(255,255,255,.6);
+padding:10px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:9998;
+}
+.navbar a{
+text-decoration:none;
+font-weight:600;
+margin:0 10px;
+color:#ff4fa3;
+letter-spacing:1px;
+}
+
+/* pulse booking button */
+.btn{
+animation:pulseGlow 2.5s infinite;
+}
+@keyframes pulseGlow{
+0%{box-shadow:0 0 0 0 rgba(255,79,163,.6)}
+70%{box-shadow:0 0 0 18px rgba(255,79,163,0)}
+100%{box-shadow:0 0 0 0 rgba(255,79,163,0)}
+}
+
+/* sparkle cursor trail */
+.cursor-spark{
+position:fixed;
+width:8px;
+height:8px;
+border-radius:50%;
+background:radial-gradient(circle,#fff,#ff9cd1);
+pointer-events:none;
+z-index:9999;
+animation:sparkFade 0.8s forwards;
+}
+@keyframes sparkFade{
+0%{opacity:1;transform:scale(1)}
+100%{opacity:0;transform:scale(.3)}
+}
+
+/* floating hair tool icons */
+.floating-tools span{
+position:fixed;
+font-size:22px;
+opacity:.25;
+animation:floatTool 16s linear infinite;
+}
+.floating-tools span:nth-child(1){left:5%;top:70%}
+.floating-tools span:nth-child(2){left:90%;top:40%}
+.floating-tools span:nth-child(3){left:20%;top:20%}
+.floating-tools span:nth-child(4){left:75%;top:80%}
+
+@keyframes floatTool{
+0%{transform:translateY(0)}
+50%{transform:translateY(-25px)}
+100%{transform:translateY(0)}
+}
+
+
+/* page loader */
+#pageLoader{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#ff4fa3,#ffd1ea);
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:'Playfair Display',serif;
+color:white;
+font-size:2.2rem;
+z-index:10000;
+animation:loaderFade 2.2s forwards;
+}
+@keyframes loaderFade{
+0%{opacity:1}
+80%{opacity:1}
+100%{opacity:0;visibility:hidden}
+}
+
+/* scroll progress bar */
+#scrollBar{
+position:fixed;
+top:0;
+left:0;
+height:4px;
+background:linear-gradient(120deg,#ff4fa3,#ffd1ea);
+width:0%;
+z-index:10001;
+}
+
+/* flip service cards */
+.service-row{
+perspective:1000px;
+}
+.service-row span{
+transition:transform .4s;
+}
+.service-row:hover span{
+transform:scale(1.05);
+}
+
+/* booking urgency counter */
+.booking-counter{
+text-align:center;
+font-weight:600;
+letter-spacing:1px;
+margin-top:10px;
+color:#ff4fa3;
+}
+
+
+/* tiny luxury detail: animated gold underline for section titles */
+.section-title{
+position:relative;
+display:inline-block;
+}
+
+.section-title::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-6px;
+height:3px;
+width:0%;
+background:linear-gradient(90deg,#ffd1ea,#ff4fa3,#ffd1ea);
+transition:width .6s ease;
+}
+
+.section-glow:hover .section-title::after{
+width:100%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="scrollBar"></div>
+<div id="pageLoader">Styled By Erica</div>
+
+<script>
+window.addEventListener('scroll',function(){
+ let winScroll=document.body.scrollTop||document.documentElement.scrollTop;
+ let height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+ let scrolled=(winScroll/height)*100;
+ document.getElementById('scrollBar').style.width=scrolled+'%';
+});
+</script>
+
+
+<div class="navbar">
+  <div style="font-weight:700;color:#ff4fa3">Styled By Erica</div>
+  <div>
+    <a href="#services">Services</a>
+    <a href="#how">How to Book</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#results">Results</a>
+    <a href="#contact">Contact</a>
+    <a href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank">Book</a>
+  </div>
+</div>
+
+<!-- floating hair tools -->
+<div class="floating-tools">
+<span>🪮</span>
+<span>💇🏽‍♀️</span>
+<span>✨</span>
+<span>🧴</span>
+</div>
+
+<script>
+document.addEventListener('mousemove',function(e){
+ const s=document.createElement('div');
+ s.className='cursor-spark';
+ s.style.left=e.clientX+'px';
+ s.style.top=e.clientY+'px';
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),800);
+});
+</script>
+
+
+<!-- urgency banner -->
+<div style="background:linear-gradient(120deg,#ff4fa3,#ffd1ea);text-align:center;padding:8px;font-size:.9rem;font-weight:600;letter-spacing:1px;">Limited Appointments Available This Week • Book Early</div>
+
+<div id="introOverlay">Styled By Erica</div>
+
+<!-- glitter -->
+<div class="sparkle" style="top:20%;left:10%"></div>
+<div class="sparkle" style="top:60%;left:80%"></div>
+<div class="sparkle" style="top:75%;left:30%"></div>
+<div class="sparkle" style="top:35%;left:60%"></div>
+<div class="sparkle" style="top:10%;left:50%"></div>
+
+<header>
+<div class="container">
+
+<h1 style="font-family:'Playfair Display',serif;font-size:3.4rem;margin-bottom:10px;color:#ff4fa3;">Styled By Erica</h1>
+
+<div style="font-weight:600;letter-spacing:2px;margin-bottom:10px;">Where Queens Get Styled</div>
+
+<div class="tagline">Luxury Braids • Flawless Installs • Atlanta</div>
+<div class="loc">Atlanta Based • Detroit Occasionally</div>
+
+<a class="btn" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank">BOOK APPOINTMENT</a>
+<div class="booking-counter">Appointments Filling Fast This Week</div>
+
+</div>
+</header>
+
+<!-- Meet Erica -->
+<section id="meet" class="meet-erica">
+<div class="container">
+<h2 class="section-title">Meet Erica</h2>
+
+<p style="max-width:650px;margin:auto;line-height:1.8;text-align:center;">
+At the age of six, Erica started by playing in her dad’s hair, and he was the one who first taught her how to braid. From that moment on she began taking hair seriously and developing her craft.
+</p>
+
+<p style="max-width:650px;margin:20px auto;line-height:1.8;text-align:center;">
+Today Erica specializes in clean braids, flawless installs, and styles that leave every client feeling confident and beautiful. She works under any circumstance to make sure every client leaves satisfied.
+</p>
+
+<p style="max-width:650px;margin:20px auto;line-height:1.8;text-align:center;">
+Erica is based in Atlanta and can also travel to clients when needed to make your experience convenient and luxury.
+</p>
+
+</div>
+</section>
+
+<!-- Before Your Appointment -->
+<section id="before" class="section-glow">
+<div class="container">
+<h2 class="section-title">Before Your Appointment</h2>
+<div class="card" style="display:grid;gap:12px;text-align:center;">
+<div>✨ Hair must be washed and blow dried before your appointment.</div>
+<div>✨ Bring the correct braiding hair. Text Erica to confirm the brand and number of packs needed.</div>
+<div>✨ Arrive on time. There is a 10 minute grace period.</div>
+<div>✨ Deposits are required to secure all appointments.</div>
+</div>
+</div>
+</section>
+
+<!-- Travel Appointments -->
+<section id="travel" class="section-glow">
+<div class="container">
+<h2 class="section-title">Travel Appointments</h2>
+<div class="card" style="text-align:center;line-height:1.8;">
+Erica currently offers mobile appointments only. Travel services are available depending on location. Please text before booking so travel availability can be confirmed.
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section-glow">
+<div class="container">
+<h2 class="section-title">Contact</h2>
+<div class="card" style="text-align:center;">
+📍 Atlanta Based<br><br>
+📱 Text: 678-898-0828
+</div>
+</div>
+</section>
+
+<section id="services" class="services-section">
+<div class="container">
+<h2 class="section-title">Services</h2>
+
+<div class="card">
+
+<div class="service-group">
+<div class="service-title">BRAID SERVICES</div>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank">
+<span><span class="service-icon">🪮</span>Extra Large Braids</span><span>$75+</span>
+</a>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank">
+<span><span class="service-icon">🪮</span>Large Braids</span><span>$90+</span>
+</a>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank">
+<span><span class="service-icon">🪮</span>Medium Braids</span><span>$100+</span>
+<div class="popular">POPULAR</div>
+</a>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank">
+<span><span class="service-icon">🪮</span>Small Braids</span><span>$110+</span>
+</a>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank">
+<span><span class="service-icon">🪮</span>Extra Small Braids</span><span>$120+</span>
+</a>
+</div>
+
+<div class="service-group">
+<div class="service-title">INSTALL SERVICES</div>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank"><span>Quick Weave</span><span>$100</span></a>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank"><span>Lace Frontal Sew-In</span><span>$120</span></a>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank"><span>Closure Sew-In</span><span>$110</span></a>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank"><span>All Wig Installs</span><span>$130</span></a>
+</div>
+
+<div class="service-group">
+<div class="service-title">LOC SERVICES</div>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank"><span>Retwist</span><span>$45</span></a>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank"><span>Barrel Twists</span><span>$65</span></a>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank"><span>Two Strand Twists</span><span>$55</span></a>
+<a class="service-row" href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank"><span>Add-On Only</span><span>$35</span></a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Testimonials -->
+<section id="reviews">
+<div class="container">
+<h2 class="section-title">Client Reviews</h2>
+<div class="card" style="display:grid;gap:20px;text-align:center;">
+
+<div style="background:linear-gradient(135deg,#ffe3f2,#ffd1ea);padding:22px;border-radius:18px;box-shadow:0 10px 25px rgba(255,79,163,.2);">
+⭐ Client Reviews<br><br>
+Reviews from recent clients will appear here soon.
+</div>
+
+<div style="background:linear-gradient(135deg,#ffe3f2,#ffd1ea);padding:22px;border-radius:18px;box-shadow:0 10px 25px rgba(255,79,163,.2);">
+💗 Client Love<br><br>
+Real client experiences and feedback will be added as new appointments are completed.
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Client Results Section -->
+<section id="results">
+<div class="container">
+<h2 class="section-title">Client Results</h2>
+<div class="card" style="text-align:center;">
+<p style="margin-bottom:30px;opacity:.8;">Real styles created by Erica. Follow on Instagram to see the latest work.</p>
+
+<div style="text-align:center;margin-bottom:30px;opacity:.7;font-style:italic;">Client style photos will appear here soon.</div>
+</div>
+
+<!-- Instagram Feed Embed -->
+<div style="margin-top:40px;">
+<iframe src="https://www.instagram.com/styledby_eriii/embed" style="width:100%;height:420px;border:none;border-radius:20px;overflow:hidden;"></iframe>
+</div>
+
+<div style="margin-top:35px;">
+<a class="btn" href="https://www.instagram.com/styledby_eriii" target="_blank">FOLLOW ON INSTAGRAM</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Sticky booking bar -->
+<div style="position:fixed;bottom:0;left:0;width:100%;background:linear-gradient(120deg,#ff4fa3,#ffd1ea);padding:14px 20px;text-align:center;z-index:999;box-shadow:0 -6px 25px rgba(0,0,0,.15);">
+<a href="https://app.squareup.com/appointments/book/6murpsqneywh02/LNJM64N5XN3WE/start" target="_blank" style="color:white;font-weight:700;letter-spacing:2px;text-decoration:none;font-size:1rem;">BOOK YOUR APPOINTMENT</a>
+</div>
+
+<!-- How to Book Section -->
+<section id="how" class="section-glow">
+  <div class="container">
+    <h2 class="section-title">How to Book</h2>
+    <div class="card" style="display:grid;gap:18px;text-align:center;">
+      <div>
+        <strong>💇🏽‍♀️ 1. Choose Your Service</strong><br>
+        Scroll through the services and click the one you want.
+      </div>
+
+      <div>
+        <strong>📅 2. Select a Date & Time</strong><br>
+        You’ll be taken to the Square booking page to choose an available slot.
+      </div>
+
+      <div>
+        <strong>💳 3. Secure Your Appointment</strong><br>
+        A deposit is required to confirm your appointment.
+      </div>
+
+      <div>
+        <strong>✨ 4. Come Ready</strong><br>
+        Please arrive washed and blow-dried unless otherwise discussed.
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Client Questions FAQ -->
+<section id="faq" class="section-glow">
+<div class="container">
+<h2 class="section-title">Client Questions</h2>
+<div class="card" style="display:grid;gap:18px;">
+
+<div>
+<strong>Do I need to bring hair?</strong><br>
+Yes. Please text me before your appointment so I can let you know what brand of hair to buy and how many packs you will need.
+</div>
+
+<div>
+<strong>What happens if I'm late?</strong><br>
+There is a 10 minute grace period. After that your appointment will be canceled.
+</div>
+
+<div>
+<strong>Do you travel?</strong><br>
+Yes, travel appointments are available depending on location.
+</div>
+
+<div>
+<strong>Are deposits refundable?</strong><br>
+No. Deposits are non-refundable and required to secure your appointment.
+</div>
+
+</div>
+</div>
+</section>
+
+
+
+<!-- Before Your Appointment -->
+<section class="section-glow">
+<div class="container">
+<h2 class="section-title">Before Your Appointment</h2>
+<div class="card" style="display:grid;gap:12px;text-align:center;">
+<div>✨ Hair must be washed and blow dried before your appointment.</div>
+<div>✨ Bring the correct braiding hair. Text Erica to confirm the brand and number of packs needed.</div>
+<div>✨ Arrive on time. There is a 10 minute grace period.</div>
+<div>✨ Deposits are required to secure all appointments.</div>
+</div>
+</div>
+</section>
+
+<!-- Braid Length Guide -->
+<section class="section-glow">
+<div class="container">
+<h2 class="section-title">Braid Length Guide</h2>
+<div class="card" style="display:grid;gap:10px;text-align:center;">
+<div>Shoulder Length</div>
+<div>Mid Back Length</div>
+<div>Waist Length</div>
+<div>Butt Length</div>
+</div>
+</div>
+</section>
+
+<!-- Travel Appointments -->
+<section class="section-glow">
+<div class="container">
+<h2 class="section-title">Travel Appointments</h2>
+<div class="card" style="text-align:center;line-height:1.8;">
+Erica currently offers mobile appointments only. Travel services are available depending on location. Please text before booking so travel availability can be confirmed.
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section class="section-glow">
+<div class="container">
+<h2 class="section-title">Contact</h2>
+<div class="card" style="text-align:center;">
+📍 Atlanta Based<br><br>
+📱 Text: 678‑898‑0828<br><br>
+For hair brand recommendations, travel availability, or booking questions.
+</div>
+</div>
+</section>
+
+<footer>
+© <script>document.write(new Date().getFullYear())</script> Styled By Erica • Atlanta
+</footer>
+
+</body>
+</html>
